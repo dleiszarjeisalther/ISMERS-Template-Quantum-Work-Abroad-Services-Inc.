@@ -1,0 +1,140 @@
+/* 
+========================================================================
+   BOOTSTRAP 5 ADMIN TEMPLATE - SPARK ADMIN
+   DESIGN SYSTEM & CUSTOM STYLESHEET
+   Developed with premium UI/UX standards
+
+   Template Name: Spark Admin
+   Version: 1.0 
+   Author: Spark Admin Team 
+   Email: hello.sparkadmin@gmail.com
+   URL: https://sparkadmin.web.id
+========================================================================
+*/
+
+/* ---------------------------------------------------------------------
+   TABLE OF CONTENTS
+   ---------------------------------------------------------------------
+   1. Google Fonts CDN Import (Plus Jakarta Sans)
+   2. Design System Variables
+   3. Base Overrides & Typography
+   4. Sidebar Component (.sidebar-wrapper)
+   5. Main Wrapper Layout
+   6. Custom Header / Navbar Component
+   7. Page Title & Controls Row
+   8. Cards & Styling Components
+   9. Custom List (Transaction List Table replacement)
+   10. Custom Progress & Bar Chart Custom Layouts
+   11. Right Panel Component & Layout
+   12. Responsive Adjustments
+   13. Login Page Styles (.login-wrapper)
+   14. Flatpickr Theme Customization (Spark Admin Styles)
+   15. Dropdown Component Styles (Reusable)
+   16. Footer Component Styles
+   17. Navbar Profile Dropdown Styles
+   18. Reusable Premium Table Component
+   19. Custom Premium Form Elements Design System
+   20. Reusable Custom Buttons & Alerts Design System
+   21. Error 404 Page Styling Layout
+   22. Keyframe Animations & Overlays
+   23. Reusable Helper & Utility Classes (Zero Inline Style Policy)
+   24. Transaction List Component
+--------------------------------------------------------------------- */
+
+/* ---------------------------------------------------------------------
+   1. Google Fonts CDN Import (Plus Jakarta Sans)
+--------------------------------------------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+/* ---------------------------------------------------------------------
+   2. Design System Variables
+--------------------------------------------------------------------- */
+:root {
+    /* Colors */
+    --bs-body-bg: #F4F6F9; /* Canvas background: light, warm grayish-green */
+    --bs-body-font-family: 'Plus Jakarta Sans', sans-serif;
+    
+    --brand-forest-dark: #191342;     /* Core sidebar/brand background */
+    --brand-forest-medium: #184675;   /* Alert banner / dark card BG */
+    --brand-forest-light: #155F90;    /* Interactive elements in dark mode */
+    --brand-lime: #91B47E;            /* Lime-yellow accent highlight */
+    --brand-lime-hover: #A6C594;      
+    --brand-lime-translucent: rgba(145, 180, 126, 0.15);
+    
+    --text-main: #161729;             /* Dark headers, main labels */
+    --text-muted-green: #616E81;      /* Secondary labels, muted details */
+    --text-sidebar-muted: #ABB9CA;    /* Sidebar inactive link labels */
+    
+    --card-background: #FFFFFF;
+    --border-light: #E9EFEF;
+    --border-dark-green: rgba(255, 255, 255, 0.1);
+    
+    /* System Colors */
+    --sys-green: #22C55E;
+    --sys-green-bg: #DCFCE7;
+    --sys-red: #EF4444;
+    --sys-red-bg: #FEE2E2;
+    --sys-orange: #F97316;
+    --sys-orange-bg: #FFEDD5;
+    
+    /* Layout Configurations */
+    --sidebar-width: 280px;
+    --navbar-height: 80px;
+    
+    /* Border Radii */
+    --radius-xxl: 24px;
+    --radius-xl: 18px;
+    --radius-lg: 14px;
+    --radius-md: 10px;
+    --radius-sm: 6px;
+    
+    /* Box Shadows */
+    --shadow-sm: 0 2px 8px rgba(22, 23, 41, 0.02);
+    --shadow-md: 0 10px 30px rgba(22, 23, 41, 0.04);
+    --shadow-lg: 0 20px 50px rgba(22, 23, 41, 0.08);
+}
+
+/* ---------------------------------------------------------------------
+   3. Base Overrides & Typography
+--------------------------------------------------------------------- */
+body {
+    background-color: var(--bs-body-bg);
+    color: var(--text-main);
+    font-family: var(--bs-body-font-family);
+    font-size: 0.925rem;
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+    color: var(--text-main);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+a {
+    color: var(--brand-forest-medium);
+    text-decoration: none;
+    transition: all 0.25s ease-in-out;
+}
+a:hover {
+    color: var(--brand-lime-hover);
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+}
+

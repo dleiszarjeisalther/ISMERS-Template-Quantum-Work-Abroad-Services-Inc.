@@ -1,0 +1,26 @@
+# Environment and sensitive files
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Editor settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Original template archives
+*.zip
+*.rar
+*.7z

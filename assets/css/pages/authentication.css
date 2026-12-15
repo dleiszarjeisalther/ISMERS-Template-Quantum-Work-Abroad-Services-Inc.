@@ -1,0 +1,344 @@
+/* ---------------------------------------------------------------------
+   13. Login Page Styles (.login-wrapper)
+--------------------------------------------------------------------- */
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bs-body-bg);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Geometric background decoration */
+.login-bg-shape {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, var(--brand-lime-translucent) 0%, rgba(145, 180, 126, 0) 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+.login-bg-shape-1 {
+    top: -50px;
+    left: -50px;
+}
+.login-bg-shape-2 {
+    bottom: -100px;
+    right: -50px;
+    width: 400px;
+    height: 400px;
+}
+
+.login-card {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xxl);
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: var(--shadow-lg);
+    z-index: 1;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 30px 60px rgba(22, 23, 41, 0.12);
+}
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--brand-forest-dark);
+    margin-bottom: 1.5rem;
+    text-decoration: none;
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.login-brand i {
+    color: var(--brand-forest-medium);
+    font-size: 1.75rem;
+    animation: rotateLogo 15s linear infinite;
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.login-brand:hover,
+.login-brand:hover i {
+    color: var(--brand-lime-hover);
+}
+
+.login-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-main);
+    text-align: center;
+    margin-bottom: 0.35rem;
+    letter-spacing: -0.02em;
+}
+
+.login-subtitle {
+    font-size: 0.875rem;
+    color: var(--text-muted-green);
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-form-group {
+    margin-bottom: 1.25rem;
+    position: relative;
+}
+
+.login-form-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.login-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.login-input-group i.input-icon {
+    position: absolute;
+    left: 1.25rem;
+    color: var(--text-muted-green);
+    font-size: 1.1rem;
+    pointer-events: none;
+    transition: color 0.25s ease;
+}
+
+.login-input {
+    width: 100%;
+    background-color: var(--bs-body-bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 0.8rem 1.25rem 0.8rem 2.85rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+    outline: none;
+    transition: all 0.25s ease-in-out;
+}
+
+/* Adjust padding for password field to fit eye toggle */
+.login-input-password {
+    padding-right: 2.85rem;
+}
+
+.login-input:focus {
+    background-color: var(--card-background);
+    border-color: var(--brand-forest-medium);
+    box-shadow: 0 0 0 4px var(--brand-lime-translucent);
+}
+
+.login-input:focus + i.input-icon {
+    color: var(--brand-forest-medium);
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 1.25rem;
+    background: none;
+    border: none;
+    color: var(--text-muted-green);
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    font-size: 1.1rem;
+    transition: color 0.2s;
+}
+
+.password-toggle-btn:hover {
+    color: var(--brand-forest-medium);
+}
+
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+    font-size: 0.825rem;
+}
+
+/* Custom Checkbox Styling */
+.custom-control-label {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-muted-green);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    user-select: none;
+}
+
+.custom-checkbox-input {
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--text-muted-green);
+    appearance: none;
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+    background-color: transparent;
+}
+
+.custom-checkbox-input:checked {
+    background-color: var(--brand-forest-medium);
+    border-color: var(--brand-forest-medium);
+}
+
+.custom-checkbox-input:checked::before {
+    content: "\f272"; /* check icon in bootstrap-icons font */
+    font-family: "bootstrap-icons";
+    font-weight: 900;
+    font-size: 0.7rem;
+    color: #FFFFFF;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.forgot-password-link {
+    color: var(--brand-forest-medium);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.forgot-password-link:hover {
+    color: var(--brand-lime-hover);
+    text-decoration: underline;
+}
+
+.btn-login {
+    background-color: var(--brand-forest-medium);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radius-lg);
+    padding: 0.85rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    width: 100%;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-login:hover {
+    background-color: var(--brand-forest-dark);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--brand-lime-translucent);
+}
+
+.btn-login i {
+    font-size: 1rem;
+    transition: transform 0.25s ease;
+}
+
+.btn-login:hover i {
+    transform: translateX(3px);
+}
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--text-muted-green);
+    margin: 1.75rem 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.6;
+}
+
+.login-divider::before,
+.login-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.login-divider:not(:empty)::before {
+    margin-right: .75rem;
+}
+
+.login-divider:not(:empty)::after {
+    margin-left: .75rem;
+}
+
+.social-login-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+}
+
+.btn-social {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-light);
+    color: var(--text-main);
+    border-radius: var(--radius-lg);
+    padding: 0.7rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+}
+
+.btn-social:hover {
+    background-color: var(--bs-body-bg);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+.btn-social i {
+    font-size: 1.1rem;
+}
+
+.login-footer-text {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted-green);
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.login-footer-text a {
+    color: var(--brand-forest-medium);
+    font-weight: 700;
+}
+
+.login-footer-text a:hover {
+    color: var(--brand-lime-hover);
+    text-decoration: underline;
+}
+
+
+.login-brand-large .quantum-wordmark {
+    width: 17rem;
+    max-width: 100%;
+}

@@ -1,0 +1,186 @@
+/* ---------------------------------------------------------------------
+   23. Reusable Helper & Utility Classes (Zero Inline Style Policy)
+--------------------------------------------------------------------- */
+.z-index-2 {
+    z-index: 2 !important;
+}
+
+.sparkline-card-footer {
+    margin-left: -1.75rem;
+    margin-right: -1.75rem;
+    margin-bottom: -1.75rem;
+    margin-top: 1.25rem;
+    overflow: hidden;
+    border-bottom-left-radius: var(--radius-xxl);
+    border-bottom-right-radius: var(--radius-xxl);
+}
+
+.chart-legend-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted-green);
+}
+
+.stat-value-amount {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.fs-xs {
+    font-size: 0.75rem !important;
+}
+
+.w-38 {
+    width: 38% !important;
+}
+
+.w-45 {
+    width: 45% !important;
+}
+
+.w-50 {
+    width: 50% !important;
+}
+
+.w-65 {
+    width: 65% !important;
+}
+
+.w-75 {
+    width: 75% !important;
+}
+
+.w-85 {
+    width: 85% !important;
+}
+
+
+.empty-state-icon {
+    font-size: 3.5rem;
+    opacity: 0.25;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(25, 19, 66, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 1025;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.sidebar-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ---------------------------------------------------------------------
+   24. Transaction List Component
+--------------------------------------------------------------------- */
+.transaction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.transaction-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1rem;
+    background-color: var(--bs-body-bg);
+    border-radius: var(--radius-lg);
+    transition: all 0.2s ease-in-out;
+}
+
+.transaction-item:hover {
+    background-color: rgba(25, 19, 66, 0.06);
+}
+
+.transaction-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-right: 0.85rem;
+}
+
+.transaction-info {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.transaction-name {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.15rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.transaction-date {
+    font-size: 0.75rem;
+    color: var(--text-muted-green);
+    margin-bottom: 0;
+}
+
+.transaction-amount {
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-align: right;
+    flex-shrink: 0;
+    margin-left: 0.85rem;
+}
+
+.bg-forest-light {
+    background-color: var(--brand-forest-dark) !important;
+}
+
+.text-lime {
+    color: var(--brand-lime) !important;
+}
+
+
+
+
+.quantum-wordmark {
+    display: block;
+    width: 12rem;
+    max-width: 100%;
+    height: auto;
+}
+
+.sidebar-brand .quantum-wordmark {
+    width: 13.5rem;
+}
+
+.quantum-compact-mark,
+body.sidebar-minimized .sidebar-brand .quantum-wordmark {
+    display: none;
+}
+
+body.sidebar-minimized .sidebar-brand .quantum-compact-mark {
+    display: block;
+    width: 3rem;
+    max-width: 100%;
+    height: auto;
+}
+.navbar-custom { background-color: var(--bs-body-bg); }
+.navbar-clock { color: var(--text-muted-green); font-size: .8rem; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 575px) {
+    .navbar-actions { gap: .25rem; }
+    .navbar-clock { max-width: 7rem; text-align: right; font-size: .72rem; }
+}

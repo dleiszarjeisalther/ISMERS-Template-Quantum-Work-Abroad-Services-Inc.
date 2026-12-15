@@ -1,0 +1,1367 @@
+/* ---------------------------------------------------------------------
+   4. Sidebar Component (.sidebar-wrapper)
+   Light sidebar layout
+--------------------------------------------------------------------- */
+.sidebar-wrapper {
+    width: var(--sidebar-width);
+    background-color: var(--card-background);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1030;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+    border-right: 1px solid var(--border-light);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--brand-forest-dark);
+    margin-bottom: 2.5rem;
+    padding-left: 0.5rem;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.sidebar-brand:hover {
+    color: var(--brand-forest-dark);
+}
+
+.sidebar-brand i {
+    color: var(--brand-forest-dark);
+    font-size: 1.5rem;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.sidebar-brand:hover i {
+    transform: scale(1.1) rotate(90deg);
+    color: var(--brand-lime-hover);
+}
+
+.sidebar-menu-section {
+    margin-bottom: 1.75rem;
+}
+
+.sidebar-menu-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted-green);
+    padding-left: 0.75rem;
+    margin-bottom: 0.75rem;
+
+}
+
+.sidebar-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-menu-item {
+    margin-bottom: 0.35rem;
+}
+
+.sidebar-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.75rem 0.85rem;
+    font-size: 0.95rem;
+    color: var(--brand-forest-dark);
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+}
+
+.sidebar-menu-link i {
+    font-size: 1.15rem;
+    transition: color 0.2s ease;
+}
+
+/* Active State & Hover States */
+.sidebar-menu-link:hover {
+    color: var(--brand-forest-dark);
+    background-color: var(--bs-body-bg);
+}
+
+.sidebar-menu-link.active {
+    color: var(--brand-forest-dark);
+    background-color: var(--brand-lime-translucent);
+    font-weight: 600;
+}
+
+/* Vertical indicator border on left edge */
+.sidebar-menu-link.active::before {
+    content: '';
+    position: absolute;
+    left: -1.5rem;
+    top: 15%;
+    height: 70%;
+    width: 4px;
+    background-color: var(--brand-lime);
+    border-radius: 0 4px 4px 0;
+}
+
+.sidebar-menu-link i {
+    color: var(--brand-forest-dark);
+}
+
+.sidebar-menu-badge {
+    margin-left: auto;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background-color: var(--brand-lime);
+    color: var(--brand-forest-dark);
+    padding: 0.15rem 0.5rem;
+    border-radius: 50rem;
+}
+
+/* Dropdown Caret Styling */
+.sidebar-menu-link .dropdown-caret {
+    margin-left: auto;
+    font-size: 0.75rem;
+    transition: transform 0.2s ease;
+}
+
+.sidebar-menu-link[aria-expanded="true"] .dropdown-caret {
+    transform: rotate(180deg);
+}
+
+/* Submenu layout */
+.sidebar-submenu {
+    list-style: none;
+    padding-left: 2.5rem;
+    margin: 0.25rem 0 0.5rem 0;
+}
+
+.sidebar-submenu-link {
+    display: block;
+    padding: 0.45rem 0;
+    color: var(--text-muted-green);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.sidebar-submenu-link:hover {
+    color: var(--brand-forest-dark);
+}
+
+/* Bottom Profile Card in Sidebar */
+.sidebar-profile {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: var(--bs-body-bg);
+    padding: 0.85rem;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-light);
+    color: var(--brand-forest-dark);
+}
+
+.sidebar-profile-img {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+    background-color: var(--brand-forest-medium);
+}
+
+.sidebar-profile-info {
+    flex-grow: 1;
+    min-width: 0; /* allows text truncation */
+}
+
+.sidebar-profile-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-profile-email {
+    font-size: 0.75rem;
+    color: var(--text-muted-green);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+}
+
+/* Minimized Sidebar Adjustments */
+body.sidebar-minimized {
+    --sidebar-width: 80px;
+}
+
+body.sidebar-minimized .sidebar-wrapper {
+    padding: 2rem 0.75rem;
+    align-items: center;
+}
+
+body.sidebar-minimized .sidebar-brand span,
+body.sidebar-minimized .sidebar-menu-title,
+body.sidebar-minimized .sidebar-menu-link span,
+body.sidebar-minimized .sidebar-menu-badge,
+body.sidebar-minimized .dropdown-caret,
+body.sidebar-minimized .sidebar-submenu,
+body.sidebar-minimized .sidebar-profile-info {
+    display: none !important;
+}
+
+body.sidebar-minimized .sidebar-brand {
+    padding-left: 0;
+    justify-content: center;
+    width: 100%;
+}
+
+body.sidebar-minimized .sidebar-menu-link {
+    justify-content: center;
+    padding: 0.75rem;
+}
+
+body.sidebar-minimized .sidebar-menu-link.active::before {
+    left: -0.75rem;
+}
+
+body.sidebar-minimized .sidebar-menu-link i {
+    font-size: 1.35rem;
+}
+
+body.sidebar-minimized .sidebar-profile {
+    padding: 0.5rem;
+    justify-content: center;
+    border: none;
+    background-color: transparent;
+}
+
+/* ---------------------------------------------------------------------
+   5. Main Wrapper Layout
+--------------------------------------------------------------------- */
+.main-wrapper {
+    margin-left: var(--sidebar-width);
+    padding: 2rem 2.5rem;
+    min-height: 100vh;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------------------------------------------------------------------
+   6. Custom Header / Navbar Component
+--------------------------------------------------------------------- */
+.navbar-custom {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(244, 246, 245, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    margin-top: -2rem;
+    margin-left: -2.5rem;
+    margin-right: -2.5rem;
+    padding: 1.25rem 2.5rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 2rem;
+    gap: 1.5rem;
+}
+
+.navbar-toggle-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Quick Actions Dropdown Button */
+.btn-quick-action {
+    background-color: var(--brand-forest-medium);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radius-lg);
+    padding: 0.5rem 1.15rem;
+    font-size: 0.825rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.25s ease-in-out;
+    cursor: pointer;
+}
+
+
+.btn-quick-action:hover {
+    background-color: var(--brand-forest-dark);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px var(--brand-lime-translucent);
+}
+
+.btn-quick-action:focus {
+    outline: none;
+}
+
+.btn-quick-action.dropdown-toggle::after {
+    display: none !important;
+}
+
+.btn-quick-action i {
+    font-size: 0.85rem;
+    transition: transform 0.25s ease;
+}
+
+.btn-quick-action:hover i {
+    transform: rotate(90deg);
+}
+
+/* Custom Dropdown Menu styles */
+.dropdown-menu-quick-action {
+    background-color: #FFFFFF !important;
+    border: 1px solid var(--border-light) !important;
+    border-radius: var(--radius-xl) !important;
+    box-shadow: var(--shadow-lg) !important;
+    padding: 0.5rem 0 !important;
+    margin-top: 0.5rem !important;
+    border: none !important;
+    animation: dropdownFadeIn 0.2s ease;
+}
+
+
+.dropdown-menu-quick-action .dropdown-header {
+    font-size: 0.725rem;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted-green);
+    padding: 0.5rem 1.25rem 0.25rem;
+}
+
+.dropdown-menu-quick-action .dropdown-item {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-main);
+    padding: 0.55rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.dropdown-menu-quick-action .dropdown-item i {
+    font-size: 0.95rem;
+    color: var(--text-muted-green);
+    transition: color 0.2s;
+}
+
+.dropdown-menu-quick-action .dropdown-item:hover {
+    background-color: var(--bs-body-bg);
+    color: var(--brand-forest-medium);
+}
+
+.dropdown-menu-quick-action .dropdown-item:hover i {
+    color: var(--brand-forest-medium);
+}
+
+.dropdown-menu-quick-action .dropdown-divider {
+    border-color: var(--border-light);
+    margin: 0.4rem 0;
+}
+
+.navbar-title-dropdown {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0;
+}
+
+.navbar-search-wrapper {
+    width: 480px;
+    max-width: 100%;
+    position: relative;
+    margin: 0 auto;
+}
+
+.navbar-search-input {
+    width: 100%;
+    background-color: var(--card-background);
+    border: 1px solid var(--border-light);
+    border-radius: 50rem;
+    padding: 0.65rem 1.25rem;
+    padding-right: 2.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-main);
+    outline: none;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease-in-out;
+}
+
+.navbar-search-input:focus {
+    border-color: rgba(25, 19, 66, 0.25);
+    box-shadow: 0 4px 12px rgba(22, 23, 41, 0.05);
+}
+
+.navbar-search-btn {
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted-green);
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+}
+
+.navbar-action-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-lg);
+    background-color: var(--card-background);
+    border: 1px solid var(--border-light);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    position: relative;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.25s ease;
+}
+
+.navbar-action-btn:hover {
+    background-color: var(--border-light);
+    color: var(--brand-forest-medium);
+}
+
+.navbar-action-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 11px;
+    height: 11px;
+    background-color: var(--sys-green);
+    border-radius: 50rem;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+    animation: statusPulse 2s infinite;
+}
+
+.navbar-actions .dropdown-toggle::after {
+    display: none !important;
+}
+
+/* Custom Dropdown Notifications */
+.dropdown-menu-notification {
+    width: 320px;
+    border-radius: var(--radius-xl) !important;
+    border: 1px solid var(--border-light) !important;
+    box-shadow: var(--shadow-lg) !important;
+    margin-top: 0.5rem !important;
+    border: none !important;
+    animation: dropdownFadeIn 0.2s ease;
+}
+
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+
+
+.notification-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.notification-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0;
+}
+
+.btn-clear-all {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--brand-forest-medium);
+    transition: color 0.2s;
+    outline: none;
+}
+
+.btn-clear-all:hover {
+    color: var(--brand-lime-hover);
+}
+
+.notification-list {
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--border-light);
+    transition: background-color 0.2s ease;
+    text-decoration: none;
+}
+
+.notification-item:hover {
+    background-color: var(--bs-body-bg);
+}
+
+.notification-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.notification-content {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.notification-text {
+    font-size: 0.8rem;
+    color: var(--text-main);
+    margin-bottom: 0.15rem;
+    line-height: 1.35;
+}
+
+.notification-time {
+    font-size: 0.725rem;
+    color: var(--text-muted-green);
+}
+
+.notification-unread-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50rem;
+    background-color: var(--sys-green);
+    flex-shrink: 0;
+    margin-top: 0.35rem;
+}
+
+.notification-footer {
+    display: block;
+    text-align: center;
+    padding: 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--brand-forest-medium);
+    text-decoration: none;
+    transition: all 0.25s ease-in-out;
+}
+
+.notification-footer:hover {
+    color: var(--brand-lime-hover);
+}
+
+.btn-dark-custom {
+    background-color: var(--text-main);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 50rem;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-dark-custom:hover {
+    background-color: #000000;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.btn-dark-custom .icon-wrap {
+    width: 20px;
+    height: 20px;
+    border-radius: 50rem;
+    background-color: var(--card-background);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+}
+
+/* Mobile Sidebar Toggle Button */
+.sidebar-toggle-btn {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-lg);
+    background-color: var(--card-background);
+    border: 1px solid var(--border-light);
+    color: var(--text-main);
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+}
+
+/* Desktop Sidebar Toggle Button */
+.btn-desktop-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-lg);
+    background-color: var(--card-background);
+    border: 1px solid var(--border-light);
+    color: var(--text-main);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.25s ease;
+}
+
+.btn-desktop-toggle:hover {
+    background-color: var(--border-light);
+    color: var(--brand-forest-medium);
+}
+
+/* ---------------------------------------------------------------------
+   7. Page Title & Controls Row
+--------------------------------------------------------------------- */
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.page-title {
+    font-size: 1.75rem;
+    margin-bottom: 0.25rem;
+}
+
+.page-subtitle {
+    font-size: 0.875rem;
+    color: var(--text-muted-green);
+    margin-bottom: 0;
+}
+
+.btn-date-picker {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-light);
+    border-radius: 50rem;
+    padding: 0.55rem 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-date-picker:hover {
+    background-color: var(--border-light);
+}
+
+/* ---------------------------------------------------------------------
+   8. Cards & Styling Components
+--------------------------------------------------------------------- */
+.card {
+    background-color: var(--card-background);
+    border: none;
+    border-radius: var(--radius-xxl);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0;
+}
+
+.card-more-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted-green);
+    font-size: 1.15rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+/* Stat-specific cards */
+.card-stat {
+    height: 100%;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--text-muted-green);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 0.75rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.trend-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.785rem;
+    font-weight: 600;
+}
+
+.trend-up {
+    color: var(--sys-green);
+}
+
+.trend-down {
+    color: var(--sys-red);
+}
+
+/* Alert Dark Green Card */
+.alert-green-card {
+    background-color: var(--brand-forest-medium);
+    color: #FFFFFF;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 165px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Geometric green visual element in bottom right of Alert Card */
+/* Subtle micro-animation on hover */
+.alert-green-card .stat-value {
+    color: #FFFFFF;
+}
+
+.alert-green-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.35rem 0.75rem;
+    border-radius: 50rem;
+    margin-bottom: 1.25rem;
+}
+
+.alert-green-badge::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: var(--sys-red);
+    border-radius: 50rem;
+    animation: redPulse 2s infinite;
+}
+
+@keyframes redPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5);
+    }
+    70% {
+        box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+}
+
+.alert-green-date {
+    font-size: 0.75rem;
+    color: var(--text-sidebar-muted);
+    opacity: 0.8;
+    margin-bottom: 0.35rem;
+}
+
+.alert-green-text {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+}
+
+.alert-green-link {
+    color: var(--brand-lime);
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: auto;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.alert-green-link:hover {
+    color: #FFFFFF;
+}
+
+.alert-green-link i {
+    transition: transform 0.25s ease;
+}
+
+.alert-green-link:hover i {
+    transform: translateX(3px);
+}
+
+/* ---------------------------------------------------------------------
+   9. Custom List (Transaction List Table replacement)
+--------------------------------------------------------------------- */
+.custom-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.custom-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem;
+    background-color: var(--card-background);
+    border-radius: var(--radius-xl);
+    transition: background-color 0.2s ease-in-out;
+}
+
+.custom-list-item:hover {
+    background-color: var(--bs-body-bg);
+}
+
+.item-left {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+}
+
+.item-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    border-radius: 50rem;
+    background-color: var(--bs-body-bg);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.item-info {
+    min-width: 0;
+}
+
+.item-name {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.15rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.item-sub {
+    font-size: 0.75rem;
+    color: var(--text-muted-green);
+    margin-bottom: 0;
+}
+
+.item-status-wrapper {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.item-status {
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.15rem;
+}
+
+.item-status.completed {
+    color: var(--brand-forest-medium);
+}
+
+.item-status.pending {
+    color: var(--text-muted-green);
+    opacity: 0.8;
+}
+
+.item-hash {
+    font-size: 0.75rem;
+    font-family: monospace;
+    color: var(--text-muted-green);
+    opacity: 0.7;
+    margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------------
+   10. Custom Progress & Bar Chart Custom Layouts
+--------------------------------------------------------------------- */
+.progress-container {
+    margin-bottom: 1.25rem;
+}
+
+.progress-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.progress-label {
+    color: var(--text-main);
+}
+
+.progress-value {
+    color: var(--text-muted-green);
+}
+
+.progress {
+    height: 10px !important;
+    background-color: var(--bs-body-bg) !important;
+    border-radius: 50rem !important;
+    overflow: hidden !important;
+}
+
+.progress-bar {
+    height: 100% !important;
+    border-radius: 50rem !important;
+    transition: width 0.6s ease !important;
+}
+
+.bg-forest-medium {
+    background-color: var(--brand-forest-medium);
+}
+
+.bg-lime-accent {
+    background-color: var(--brand-lime);
+}
+
+.bg-brand-orange {
+    background-color: var(--sys-orange);
+}
+
+/* ---------------------------------------------------------------------
+   11. Right Panel Component & Layout
+--------------------------------------------------------------------- */
+.right-panel-wrapper {
+    height: auto;
+}
+
+/* Donut Chart legend styling */
+.chart-legends-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--bs-body-bg);
+    padding: 0.75rem;
+    border-radius: var(--radius-lg);
+    margin-top: 1.5rem;
+    gap: 0.5rem;
+}
+
+.chart-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50rem;
+    display: inline-block;
+}
+
+/* Promo Banner Card */
+.promo-banner-card {
+    background-color: #E2E8DF; /* Soft light olive-sage */
+    border-radius: var(--radius-xxl);
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.5rem;
+}
+
+.promo-banner-card {
+    min-height: 250px;
+}
+
+/* Geometric green visual element in bottom right */
+.promo-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--brand-forest-dark);
+    margin-bottom: 0.75rem;
+    max-width: 80%;
+    z-index: 2;
+}
+
+.promo-desc {
+    font-size: 0.85rem;
+    color: var(--brand-forest-medium);
+    opacity: 0.85;
+    line-height: 1.4;
+    margin-bottom: auto;
+    max-width: 80%;
+    z-index: 2;
+}
+
+.btn-promo {
+    background-color: var(--brand-forest-dark);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 50rem;
+    text-align: center;
+    border: none;
+    width: 100%;
+    margin-top: 1.5rem;
+    z-index: 2;
+    transition: all 0.25s ease;
+}
+
+.btn-promo:hover {
+    background-color: #000000;
+    color: #FFFFFF;
+}
+
+/* ---------------------------------------------------------------------
+   12. Responsive Adjustments
+--------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+    .sidebar-wrapper {
+        transform: translateX(-100%);
+    }
+    
+    .sidebar-wrapper.show {
+        transform: translateX(0);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .main-wrapper {
+        margin-left: 0;
+        padding: 1.5rem 1.5rem;
+    }
+    
+    .sidebar-toggle-btn {
+        display: flex;
+    }
+    
+    .navbar-search-wrapper {
+        order: 3;
+        max-width: 100%;
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+    
+    .navbar-custom {
+        display: flex !important;
+        margin-top: -1.5rem;
+        margin-left: -1.5rem;
+        margin-right: -1.5rem;
+        padding: 1rem 1.5rem;
+        flex-wrap: nowrap;
+        gap: 0.75rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .btn-date-picker {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ---------------------------------------------------------------------
+   15. Dropdown Component Styles (Reusable)
+--------------------------------------------------------------------- */
+.dropdown-menu-custom {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(22, 23, 41, 0.05) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-lg) !important;
+    padding: 8px 6px !important;
+    min-width: 170px !important;
+    margin-top: 6px !important;
+    transition: all 0.2s ease !important;
+    border: 1px solid var(--border-light) !important;
+    z-index: 1050 !important;
+}
+
+.dropdown-menu-custom .dropdown-item {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    color: var(--text-muted-green) !important;
+    padding: 8px 12px !important;
+    border-radius: var(--radius-md) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    transition: all 0.15s ease !important;
+}
+
+.dropdown-menu-custom .dropdown-item i {
+    font-size: 1rem !important;
+}
+
+.dropdown-menu-custom .dropdown-item:hover,
+.dropdown-menu-custom .dropdown-item:focus {
+    background-color: var(--bs-body-bg) !important;
+    color: var(--text-main) !important;
+}
+
+.dropdown-menu-custom .dropdown-item.text-danger:hover {
+    background-color: var(--sys-red-bg) !important;
+    color: var(--sys-red) !important;
+}
+
+.dropdown-menu-custom .dropdown-divider {
+    border-top: 1px solid var(--border-light) !important;
+    margin: 6px 0 !important;
+    opacity: 1 !important;
+}
+
+/* Custom ApexCharts Hover Overrides for Lime-Yellow Color (#91B47E) */
+.apexcharts-bar-area[fill="#91B47E"]:hover,
+.apexcharts-bar-area[fill="#b4f105"]:hover,
+.apexcharts-pie-area[fill="#91B47E"]:hover,
+.apexcharts-pie-area[fill="#b4f105"]:hover {
+    fill: #A6C594 !important;
+}
+
+/* ---------------------------------------------------------------------
+   16. Footer Component Styles
+--------------------------------------------------------------------- */
+.footer-custom {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(22, 23, 41, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted-green);
+    transition: all 0.3s ease;
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.footer-logo {
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.footer-logo i {
+    color: var(--brand-forest-medium);
+    font-size: 0.95rem;
+    display: inline-block;
+    animation: rotateLogo 12s linear infinite;
+}
+
+@keyframes rotateLogo {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.footer-separator {
+    color: var(--border-light);
+    opacity: 0.6;
+    user-select: none;
+}
+
+.footer-copy {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.footer-heart {
+    font-size: 0.75rem;
+    display: inline-block;
+    animation: heartBeat 1.5s ease infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.footer-right {
+    display: flex;
+    align-items: center;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.footer-link {
+    color: var(--text-muted-green);
+    font-weight: 600;
+    transition: color 0.25s ease-in-out;
+    text-decoration: none;
+}
+
+.footer-link:hover {
+    color: var(--brand-forest-dark);
+    text-decoration: none;
+}
+
+
+.footer-link .status-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: var(--sys-green);
+    border-radius: 50%;
+    margin-left: 0.35rem;
+    vertical-align: middle;
+    box-shadow: 0 0 6px var(--sys-green);
+    animation: statusPulse 2s infinite;
+}
+
+@keyframes statusPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-custom {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-top: 1.5rem;
+        gap: 1rem;
+    }
+    
+    .footer-left {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: center;
+    }
+    
+    .footer-separator {
+        display: none;
+    }
+    
+    .footer-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+}
+
