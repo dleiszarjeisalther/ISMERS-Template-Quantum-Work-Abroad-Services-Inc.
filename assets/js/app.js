@@ -1,6 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
     initializeSidebar();
     initializeNavbar();
+
+    document.querySelectorAll('.table-btn-action[title], [data-quantum-tooltip]').forEach(action => {
+        bootstrap.Tooltip.getOrCreateInstance(action, {
+            title: action.getAttribute('aria-label') || action.title,
+            trigger: 'hover focus'
+        });
+    });
     document.querySelectorAll('.table-custom').forEach(table => {
         const headers = Array.from(table.querySelectorAll('thead th'));
         // Complex tables keep horizontal scrolling instead of losing column relationships.
